@@ -16,7 +16,17 @@ author_profile: true
   {% for category in site.publication_category  %}
     {% assign title_shown = false %}
     {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
+      {% if post.category != category[0] or post.featured != true %}
+        {% continue %}
+      {% endif %}
+      {% unless title_shown %}
+        <h2>{{ category[1].title }}</h2><hr />
+        {% assign title_shown = true %}
+      {% endunless %}
+      {% include archive-single.html %}
+    {% endfor %}
+    {% for post in site.publications reversed %}
+      {% if post.category != category[0] or post.featured == true %}
         {% continue %}
       {% endif %}
       {% unless title_shown %}
@@ -28,9 +38,15 @@ author_profile: true
   {% endfor %}
 {% else %}
   {% for post in site.publications reversed %}
-    {% include archive-single.html %}
+    {% if post.featured == true %}
+      {% include archive-single.html %}
+    {% endif %}
+  {% endfor %}
+  {% for post in site.publications reversed %}
+    {% unless post.featured == true %}
+      {% include archive-single.html %}
+    {% endunless %}
   {% endfor %}
 {% endif %}
-
 
 
