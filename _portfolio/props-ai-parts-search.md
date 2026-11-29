@@ -1,6 +1,7 @@
 ---
 title: "PROPS – AI-Powered Obsolete Parts Search System"
 excerpt: "Industry Capstone with B. Braun Medical Inc.<br/><br/>Built a secure, AI-powered web platform that automates sourcing of obsolete manufacturing parts across external marketplaces, reducing manual search time and production downtime for medical device engineers.<br/><br/><b>Tech:</b> Next.js, React, Tailwind CSS, OpenAI API (Web Search), JWT Auth<br/><b>Focus:</b> AI for supply chain, procurement automation, decision-support systems<br/><br/><img src='/images/222.png' style='width:20%; margin-right:10px;'><img src='/images/444.png' style='width:35%; margin-right:10px;'><img src='/images/333.png' style='width:35%;'>"
+order: 2
 collection: portfolio
 ---
 

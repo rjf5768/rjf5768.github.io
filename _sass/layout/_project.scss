@@ -1,0 +1,57 @@
+/* ==========================================================================
+   PROJECT PAGES (video links + phone-style video players)
+   ========================================================================== */
+
+.project-tagline {
+  margin-top: 0;
+  font-size: $type-size-4;
+  color: var(--global-text-color-light);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  margin: 1em 0 1.5em;
+
+  .btn {
+    margin-bottom: 0;
+  }
+}
+
+.project-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2em;
+  margin: 0 0 2.5em;
+}
+
+.project-video {
+  margin: 0;
+  text-align: center;
+  scroll-margin-top: 5em;
+
+  video {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    background: #000;
+    border-radius: 24px;
+    border: 6px solid #1c1c1e;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    object-fit: contain;
+  }
+
+  figcaption {
+    margin-top: 0.75em;
+    font-size: $type-size-6;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+
+    strong {
+      color: var(--global-text-color);
+    }
+  }
+}
