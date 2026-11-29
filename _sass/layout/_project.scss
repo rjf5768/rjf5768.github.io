@@ -8,25 +8,87 @@
   color: var(--global-text-color-light);
 }
 
+/* Video link buttons (used in portfolio listing excerpts) */
 .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75em;
-  margin: 1em 0 1.5em;
+  margin: 0.25em 0;
+}
 
-  .btn {
-    margin-bottom: 0;
+.tc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.75em 1.35em;
+  border-radius: 999px;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+  i {
+    font-size: 1.05em;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #c8f53c;
+    outline-offset: 3px;
+  }
+
+  &--dark {
+    color: #fff !important;
+    background: linear-gradient(180deg, #24344f 0%, #0d1626 100%);
+    border: 1px solid #0a111d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(13, 22, 38, 0.28);
+
+    i {
+      color: #c8f53c;
+    }
+
+    &:hover {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px rgba(13, 22, 38, 0.35);
+    }
+  }
+
+  &--lime {
+    color: #0d1626 !important;
+    background: linear-gradient(180deg, #dcff5e 0%, #b6e41f 100%);
+    border: 1px solid #9cc414;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(140, 180, 10, 0.32);
+
+    &:hover {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 18px rgba(140, 180, 10, 0.4);
+    }
+  }
+
+  @media (max-width: 480px) {
+    flex: 1 1 100%;
   }
 }
 
+/* Phone-style video players */
 .project-videos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2em;
-  margin: 0 0 2.5em;
+  margin: 1.5em 0 2.5em;
 }
 
-.project-video {
+.project-videos .project-video {
+  display: block; /* theme makes figures flex rows, which pushes captions sideways */
   margin: 0;
   text-align: center;
   scroll-margin-top: 5em;
@@ -46,6 +108,7 @@
 
   figcaption {
     margin-top: 0.75em;
+    font-family: $sans-serif;
     font-size: $type-size-6;
     line-height: 1.5;
     color: var(--global-text-color-light);
