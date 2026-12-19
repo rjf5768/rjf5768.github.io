@@ -535,3 +535,120 @@
     flex: 1 1 100%;
   }
 }
+
+/* ==========================================================================
+   HOME PAGE: research interests + education
+   ========================================================================== */
+
+.home-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 1.75em 0 0.9em;
+  padding-bottom: 0.4em;
+  font-size: $type-size-3;
+  border-bottom: 1px solid var(--global-border-color);
+
+  i {
+    font-size: 0.85em;
+    color: var(--global-base-color);
+  }
+}
+
+.interest-box {
+  padding: 1.1em 1.4em;
+  background: rgba(47, 127, 147, 0.06);
+  border-left: 4px solid var(--global-base-color);
+  border-radius: 0 10px 10px 0;
+
+  p {
+    margin: 0 0 0.6em;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 0.4em;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.edu-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  margin-bottom: 1em;
+  padding: 1.1em 1.25em;
+  font-family: $sans-serif;
+  border: 1px solid var(--global-border-color);
+  border-radius: 12px;
+
+  &__logo {
+    display: flex;
+    flex: 0 0 64px;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    font-size: 0.85em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 14px;
+
+    &--umd {
+      color: #ffd200;
+      background: #e21833;
+    }
+
+    &--psu {
+      color: #fff;
+      background: #1e407c;
+    }
+  }
+
+  &__school {
+    margin: 0 0 0.15em;
+    font-size: $type-size-4;
+    line-height: 1.3;
+  }
+
+  &__degree {
+    margin: 0 0 0.35em;
+    font-size: $type-size-5;
+    color: var(--global-text-color);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin: 0;
+    font-size: $type-size-6;
+    color: var(--global-text-color-light);
+
+    i {
+      margin-right: 0.3em;
+    }
+  }
+}
+
+.page__content .edu-card p.edu-card__meta {
+  margin-bottom: 0;
+}
+
+.page__content .edu-card p.edu-card__degree {
+  margin-bottom: 0.35em;
+}
+
+.edu-card__img {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
