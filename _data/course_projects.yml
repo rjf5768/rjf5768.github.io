@@ -1,0 +1,20 @@
+# Course projects shown as cards on /portfolio/
+# Each card links straight to the PDF report.
+
+- title: "Multilingual Benchmark for LLM Watermarking"
+  badge: PDF
+  external: true
+  link_text: "Read report (PDF)"
+  image: /images/projects/cmsc723-watermarking.png
+  href: /files/projects/cmsc723-multilingual-watermarking.pdf
+  summary: "Tested whether LLM watermarks hold up outside English. We benchmarked 19 configurations of nine methods across five languages, measuring how reliably each is detected, how it survives edits, and what it costs in translation quality."
+  tags: [LLM Watermarking, Multilingual NLP, Benchmarking]
+
+- title: "Sensitive-State Exposure in Mobile LLM Apps"
+  badge: PDF
+  external: true
+  link_text: "Read report (PDF)"
+  image: /images/projects/cmsc614-mobile-llm.png
+  href: /files/projects/cmsc614-mobile-llm-exposure.pdf
+  summary: "Mapped what four attackers of increasing capability, from a network observer to a rooted device, can recover from the ChatGPT, Gemini, and Claude Android apps."
+  tags: [Mobile Security, LLM Apps, Threat Modeling]

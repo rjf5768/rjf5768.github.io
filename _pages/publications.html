@@ -20,31 +20,31 @@ author_profile: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
+        <h2 class="portfolio-section">{{ category[1].title }}</h2>
         {% assign title_shown = true %}
       {% endunless %}
-      {% include archive-single.html %}
+      {% include publication-item.html %}
     {% endfor %}
     {% for post in site.publications reversed %}
       {% if post.category != category[0] or post.featured == true %}
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
+        <h2 class="portfolio-section">{{ category[1].title }}</h2>
         {% assign title_shown = true %}
       {% endunless %}
-      {% include archive-single.html %}
+      {% include publication-item.html %}
     {% endfor %}
   {% endfor %}
 {% else %}
   {% for post in site.publications reversed %}
     {% if post.featured == true %}
-      {% include archive-single.html %}
+      {% include publication-item.html %}
     {% endif %}
   {% endfor %}
   {% for post in site.publications reversed %}
     {% unless post.featured == true %}
-      {% include archive-single.html %}
+      {% include publication-item.html %}
     {% endunless %}
   {% endfor %}
 {% endif %}

@@ -3,7 +3,16 @@ title: "Tenicue"
 order: 1
 redirect_from:
   - /portfolio/sportconnect-social-app/
-excerpt: "AI Tennis Coaching & Player Discovery<br/><br/>Tenicue is an iOS app I designed and built on my own. Players record a short clip of their swing and get feedback on their technique, along with drills to practice. The app also helps them find nearby players at a similar level and message them to set up a time to hit. I built both the React Native app and its AWS backend.<br/><br/><span class='project-links'><a class='tc-btn tc-btn--dark' href='/files/tenicue/tenicue-marketing.mp4'><i class='fas fa-film'></i> Marketing Video</a><a class='tc-btn tc-btn--lime' href='/files/tenicue/tenicue-demo.mp4'><i class='fas fa-mobile-alt'></i> Live Phone Demo</a></span><br/><b>Built with:</b> React Native · TypeScript · Expo · AWS · OpenAI<br/><br/><img src='/images/555.jpg' style='width:23.5%; margin-right:1.5%;'><img src='/images/666.jpg' style='width:23.5%; margin-right:1.5%;'><img src='/images/777.jpg' style='width:23.5%; margin-right:1.5%;'><img src='/images/888.jpg' style='width:23.5%;'>"
+excerpt: "An iOS app that turns short tennis clips into technique feedback and practice drills, and helps players find nearby partners at their level."
+card:
+  badge: APP
+  meta: "Personal project · iOS"
+  title: "Tenicue"
+  image: /images/projects/tenicue-cover.jpg
+  media: "2 videos"
+  videos: true
+  summary: "An iOS app that turns short tennis clips into technique feedback and practice drills, and helps players find nearby partners at their level. I designed and built the app and its AWS backend on my own."
+  tags: [React Native, AWS, OpenAI]
 collection: portfolio
 ---
 

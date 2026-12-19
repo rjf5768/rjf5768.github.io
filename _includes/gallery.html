@@ -1,0 +1,42 @@
+{% comment %}
+  Thumbnail gallery with click-to-enlarge.
+  Usage: {% include gallery.html images=page.gallery %}
+  Each item: { src: /images/x.png, caption: "..." }
+{% endcomment %}
+{% include base_path %}
+<div class="project-gallery">
+  {% for img in include.images %}
+  <figure class="project-gallery__item">
+    <button type="button" class="project-gallery__open" data-src="{{ base_path }}{{ img.src }}" data-caption="{{ img.caption | escape }}" aria-label="Enlarge: {{ img.caption | escape }}">
+      <img src="{{ base_path }}{{ img.src }}" alt="{{ img.caption | escape }}" loading="lazy">
+    </button>
+    {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endfor %}
+</div>
+
+<dialog class="project-lightbox" id="project-lightbox">
+  <button type="button" class="project-lightbox__close" aria-label="Close">&times;</button>
+  <img src="" alt="">
+  <p class="project-lightbox__caption"></p>
+</dialog>
+
+<script>
+(function () {
+  var box = document.getElementById('project-lightbox');
+  if (!box || !box.showModal) return;
+  var img = box.querySelector('img');
+  var cap = box.querySelector('.project-lightbox__caption');
+  document.querySelectorAll('.project-gallery__open').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      img.src = btn.dataset.src;
+      img.alt = btn.dataset.caption || '';
+      cap.textContent = btn.dataset.caption || '';
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.classList.contains('project-lightbox__close')) box.close();
+  });
+})();
+</script>

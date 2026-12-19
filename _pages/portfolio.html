@@ -7,9 +7,22 @@ author_profile: true
 
 {% include base_path %}
 
+<h2 class="portfolio-section">Projects</h2>
 
-{% assign portfolio_items = site.portfolio | sort: "order" %}
-{% for post in portfolio_items %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="course-cards">
+  {% assign portfolio_items = site.portfolio | sort: "order" %}
+  {% for post in portfolio_items %}
+    {% assign c = post.card %}
+    {% capture href %}{{ post.url }}{% endcapture %}
+    {% include project-card.html p=c href_override=href %}
+  {% endfor %}
+</div>
 
+<h2 class="portfolio-section">Course Projects</h2>
+<p class="portfolio-section__intro">Research projects from my graduate coursework at the University of Maryland.</p>
+
+<div class="course-cards">
+  {% for p in site.data.course_projects %}
+    {% include project-card.html p=p %}
+  {% endfor %}
+</div>

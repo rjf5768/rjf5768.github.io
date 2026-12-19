@@ -1,0 +1,33 @@
+{% comment %}
+  One portfolio card. Pass a hash-like object as include.p with:
+  title, href, image, badge, meta, summary, role, tags, media, link_text, external, videos (bool)
+{% endcomment %}
+{% include base_path %}
+{% assign p = include.p %}
+{% assign href = include.href_override | default: p.href %}
+{% if p.external %}{% capture target %} target="_blank" rel="noopener"{% endcapture %}{% else %}{% assign target = "" %}{% endif %}
+<article class="course-card">
+  <a class="course-card__thumb" href="{{ base_path }}{{ href }}"{{ target }} tabindex="-1" aria-hidden="true">
+    <img src="{{ base_path }}{{ p.image }}" alt="" loading="lazy">
+    {% if p.media %}<span class="course-card__media"><i class="fas fa-images" aria-hidden="true"></i> {{ p.media }}</span>{% endif %}
+  </a>
+  <div class="course-card__body">
+    <div class="course-card__meta">
+      <span class="course-card__badge">{{ p.badge }}</span>
+      {% if p.meta %}<span class="course-card__course">{{ p.meta }}</span>{% endif %}
+    </div>
+    <h3 class="course-card__title"><a href="{{ base_path }}{{ href }}"{{ target }}>{{ p.title }}</a></h3>
+    <p class="course-card__summary">{{ p.summary }}</p>
+    {% if p.role %}<p class="course-card__role"><strong>My role:</strong> {{ p.role }}</p>{% endif %}
+    <ul class="course-card__tags">
+      {% for t in p.tags %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {% if p.videos %}
+    <div class="project-links course-card__buttons">
+      <a class="tc-btn tc-btn--dark" href="{{ base_path }}/files/tenicue/tenicue-marketing.mp4"><i class="fas fa-film"></i> Marketing Video</a>
+      <a class="tc-btn tc-btn--lime" href="{{ base_path }}/files/tenicue/tenicue-demo.mp4"><i class="fas fa-mobile-alt"></i> Live Demo</a>
+    </div>
+    {% endif %}
+    <a class="course-card__link" href="{{ base_path }}{{ href }}"{{ target }}>{{ p.link_text | default: "View project" }} <i class="fas {% if p.external %}fa-external-link-alt{% else %}fa-arrow-right{% endif %}" aria-hidden="true"></i></a>
+  </div>
+</article>

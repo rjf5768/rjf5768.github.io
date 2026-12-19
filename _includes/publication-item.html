@@ -1,0 +1,21 @@
+{% comment %}One publication row. Expects `post` from the calling loop.{% endcomment %}
+<article class="pub">
+  <div class="pub__meta">
+    <span class="pub__badge">{% if post.status %}{{ post.status }}{% else %}arXiv preprint{% endif %}</span>
+    <span class="pub__year">{{ post.date | date: "%Y" }}</span>
+  </div>
+  <h3 class="pub__title">
+    {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank" rel="noopener">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+  </h3>
+  <p class="pub__authors">{{ post.authors | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+  {% if post.tldr %}<p class="pub__tldr">{{ post.tldr }}</p>{% endif %}
+  <div class="pub__actions">
+    {% if post.paperurl %}<a class="pub__btn" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> arXiv</a>{% endif %}
+    {% if post.summary %}
+    <details class="pub__more">
+      <summary>Summary</summary>
+      <p>{{ post.summary }}</p>
+    </details>
+    {% endif %}
+  </div>
+</article>
